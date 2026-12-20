@@ -74,19 +74,26 @@
       margin-top: 35px;
     }
 
-    .portrait {
-      min-height: 350px;
-      display: grid;
-      place-items: center;
-      border: 1px solid #776174;
-      background:
-        radial-gradient(ellipse at center, #69333d, transparent 65%),
-        #211a23;
-      color: #d8bd91;
-      font-family: Georgia, serif;
-      font-size: 120px;
-    }
+     .portrait {
+  min-height: 350px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #776174;
+  background:
+    radial-gradient(ellipse at center, #69333d, transparent 65%),
+    #211a23;
+  color: #d8bd91;
+  font-family: Georgia, serif;
+  font-size: 120px;
+  overflow: hidden;
+}
 
+.portrait img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  display: block;
+}
     .intro {
       color: #c7bbb5;
       font-size: 14px;
@@ -152,10 +159,11 @@
     }
 
     @media (max-width: 600px) {
-      .record-layout { grid-template-columns: 1fr; }
-      .portrait { min-height: 260px; }
-      .field { grid-template-columns: 75px 1fr; }
-    }
+  .record-layout { grid-template-columns: 1fr; }
+  .portrait { min-height: 260px; }
+  .portrait img { height: 260px; }
+  .field { grid-template-columns: 75px 1fr; }
+}
 
   </style>
 </head>
@@ -183,14 +191,14 @@
       {
         id: "001",
         name: "델레졘",
-        symbol: "A",
-        category: "분류 불명 / UNKNOWN",
-        intro: "최초로 등록된 미확인 인물. 일부 기록이 삭제되어 있다.",
-        age: "불명",
+        symbol: "D",
+        category: "HOTEL GENERAL MANAGER",
+        intro: "이곳의 총 책임자.",
+        age: "150년 이상을 살았을 것으로 추정.",
         affiliation: "AESTHETICS",
-        personality: "말 수가 적고 책임감이 넘친다.",
-        appearance: "샹들리에. 양갈래 머리가 특징.",
-        note: "열람 주의. 본 기록에는 확인되지 않은 정보가 포함되어 있다."
+        personality: "사려깊고 부드럽다.",
+        appearance: "피부가 창백한 양초와 닮았으며 꽤나 미인이다.",
+        note: "그의 이야기는 사랑으로 시작되어 안타깝게 엉켜버렸다."
       },
       {
         id: "002",
@@ -208,6 +216,7 @@
         id: "003",
         name: "클락 와쳐",
         symbol: "C",
+        image: "images/images003.png",
         category: "RECEPTIONIST",
         intro: "시간됐잖아?알아서 빨리빨리 나가!",
         age: "27세",
@@ -228,18 +237,6 @@
         appearance: "검은 붕대로 감싼 전신 위에 늘 호텔 유니폼을 착용.",
         note: "짐꾼답게 힘을 잘 쓰며 말 수가 적다. 붕대를 푼 모습을 통 볼 수 없다."
       },
-      {
-        id: "005",
-        name: "닥터C",
-        symbol: "D",
-        category: "접근 제한 / RESTRICTED",
-        intro: "상세 정보에 접근할 때마다 기록 일부가 사라진다.",
-        age: "비공개",
-        affiliation: "분류 불가",
-        personality: "친절하고 능청스럽다.",
-        appearance: "짙은 머리카락, 금빛 눈.",
-        note: "관리자 승인 없이 기록을 외부로 반출할 수 없다."
-      }
     ];
 
     const id = new URLSearchParams(location.search).get("id");
@@ -273,7 +270,17 @@
       const layout = document.createElement("div");
       layout.className = "record-layout";
 
-      const portrait = addText("div", "portrait", character.symbol);
+      const portrait = document.createElement("div");
+portrait.className = "portrait";
+
+if (character.image) {
+  const img = document.createElement("img");
+  img.src = character.image;
+  img.alt = character.name;
+  portrait.appendChild(img);
+} else {
+  portrait.textContent = character.symbol;
+}
       const summary = document.createElement("div");
 
       summary.append(
